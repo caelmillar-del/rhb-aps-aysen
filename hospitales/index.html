@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Rehabilitación en Hospitales Comunitarios · Aysén 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: igual a los tableros públicos de Rehabilitación Integral APS y AIDIA. Encabezado, filtro, dos pestañas; cada pestaña cabe en una pantalla de computador. */
+:root {
+  --bg: #F6F8F8; --panel: #FFFFFF; --fg: #14211F; --muted: #5A6B68; --line: #D9E2E0;
+  --accent: #0F766E; --s2: #4F5BD5; --s3: #B45309;
+  --ok: #16A34A; --warn: #D97706; --bad: #DC2626; --info: #0F766E; --sec: #8A9896;
+  --tip: #FFFFFF; --shadow: 0 6px 20px rgba(20,33,31,.12);
+  --f-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1514; --panel: #162120; --fg: #E5EEEC; --muted: #9AABA8; --line: #2A3836;
+  --accent: #2DBFAF; --s2: #8C95F0; --s3: #F59E0B; --ok: #22C55E; --warn: #F59E0B; --bad: #F05252; --info: #2DBFAF; --sec: #6F7E7C;
+  --tip: #1E2B29; --shadow: 0 6px 20px rgba(0,0,0,.45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E1514; --panel: #162120; --fg: #E5EEEC; --muted: #9AABA8; --line: #2A3836;
+  --accent: #2DBFAF; --s2: #8C95F0; --s3: #F59E0B; --ok: #22C55E; --warn: #F59E0B; --bad: #F05252; --info: #2DBFAF; --sec: #6F7E7C;
+  --tip: #1E2B29; --shadow: 0 6px 20px rgba(0,0,0,.45); color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.45; margin: 0; }
+.rx { max-width: 76rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+header.top { border-top: 4px solid var(--accent); padding-top: 10px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: 1.75rem; line-height: 1.2; margin: 2px 0 0; }
+.purpose { color: var(--muted); margin: 4px 0 0; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 16px 0 10px; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fgroup > span { font-size: 13px; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { font: inherit; font-size: 13px; min-height: 40px; min-width: 40px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--fg); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+.tabs button { font: inherit; border: none; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); padding: 0 14px; min-height: 40px; white-space: nowrap; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs .num { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; border-radius: 50%; background: var(--line); margin-right: .4em; font-size: .85em; }
+.tabs button[aria-selected="true"] .num { background: var(--accent); color: var(--bg); }
+.insight { font-size: 1.1rem; line-height: 1.45; margin: 0 0 16px; max-width: 64rem; }
+.insight b { font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 20px; margin-bottom: 24px; }
+.kpi { border-left: 6px solid var(--sec); padding: 2px 0 2px 12px; min-width: 0; }
+.kpi .lab { color: var(--muted); }
+.kpi .val { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 1.1; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.kpi .val small { font-family: var(--f-body); font-size: 1.05rem; color: var(--muted); }
+.kpi .st { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 32px; }
+.blk { min-width: 0; }
+.blk h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 2px; }
+.q { font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 4px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.tip { position: absolute; pointer-events: none; background: var(--tip); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 6px 10px; font-size: 12px; opacity: 0; white-space: nowrap; z-index: 5; }
+.nota { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.tip .t { color: var(--muted); margin-bottom: 2px; }
+#semaforo { min-height: 12rem; } #bullets { min-height: 20rem; } #matriz { min-height: 16rem; } #tendencia { min-height: 22rem; }
+/* Cada pestaña cabe en una pantalla de computador, sin desplazarse */
+@media (min-width: 900px) and (min-height: 560px) {
+  html, body { height: 100%; margin: 0; }
+  .rx { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding-block: 10px 12px; max-width: 80rem; }
+  h1 { font-size: 1.5rem; }
+  .purpose { font-size: 13px; margin-top: 2px; }
+  .filters { margin: 8px 0 4px; }
+  .tabs { margin-bottom: 10px; }
+  section[role=tabpanel]:not([hidden]) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .insight { font-size: 1.05rem; margin-bottom: 10px; }
+  .kpis { margin-bottom: 14px; }
+  .kpi .val { font-size: 2.25rem; }
+  .chart { min-height: 0 !important; flex: 1; overflow: hidden; }
+  #situacion .row2 { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  #situacion .row2 > .blk, #brechas > .blk { display: flex; flex-direction: column; min-height: 0; }
+  #brechas:not([hidden]) { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 32px; }
+}
+@media (min-width: 900px) and (min-height: 560px) and (max-height: 700px) {
+  .purpose { display: none; }
+  .kpi .val { font-size: 2rem; margin: 2px 0; }
+  .kpis { margin-bottom: 10px; }
+}
+</style>
+
+<div class="rx" id="top">
+  <header class="top">
+    <p class="eyebrow">Servicio de Salud Aysén · Rehabilitación · Hospitales comunitarios</p>
+    <h1>Rehabilitación en Hospitales Comunitarios 2026</h1>
+    <p class="purpose">Hospitales de Chile Chico, Puerto Cisnes y Lord Cochrane, con los mismos indicadores del programa de Rehabilitación Integral en APS. Datos de <b id="h-periodo">—</b>.</p>
+    <p class="nota">Cifras preliminares: algunos registros están en revisión con los equipos. Las metas son las del convenio APS y se usan solo como referencia.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtros">
+    <div class="fgroup"><span id="lbl-corte">Corte (acumulado desde enero hasta)</span><div class="seg" id="f-corte" role="group" aria-labelledby="lbl-corte"></div></div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Vistas">
+    <button type="button" role="tab" id="tab-situacion" aria-controls="situacion" aria-selected="true"><span class="num">1</span>Situación</button>
+    <button type="button" role="tab" id="tab-brechas" aria-controls="brechas" aria-selected="false"><span class="num">2</span>Brechas</button>
+  </nav>
+
+  <section id="situacion" role="tabpanel" aria-labelledby="tab-situacion">
+    <p class="insight" id="mensaje" aria-live="polite"></p>
+    <div class="kpis">
+      <div class="kpi" id="k1"><div class="lab">Hospitales con 60% o más</div><div class="val" id="k1v">—</div><div class="st" id="k1s"></div></div>
+      <div class="kpi" id="k2"><div class="lab">Indicador más rezagado (3 hospitales)</div><div class="val" id="k2v">—</div><div class="st" id="k2s"></div></div>
+      <div class="kpi" id="k3" style="border-left-color: var(--accent)"><div class="lab">Personas ingresadas en el período</div><div class="val" id="k3v">—</div><div class="st" id="k3s"></div></div>
+    </div>
+    <div class="row2">
+      <div class="blk" id="blk-semaforo">
+        <h2>¿Cómo está cada hospital?</h2>
+        <p class="q" id="q-tramos"></p>
+        <div class="chart" id="semaforo"></div>
+      </div>
+      <div class="blk" id="blk-red">
+        <h2>¿Qué indicadores cumplen los 3 hospitales juntos?</h2>
+        <p class="q">Los 3 hospitales sumados frente a la meta (línea). Verde: cumple · Ámbar: 80% de la meta o más · Rojo: bajo el 80%.</p>
+        <div class="chart" id="bullets"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brechas" role="tabpanel" aria-labelledby="tab-brechas" hidden>
+    <div class="blk" id="blk-matriz">
+      <h2>¿Dónde están las brechas?</h2>
+      <p class="q">Resultado de cada indicador frente a su meta, por hospital. Un * marca un valor sobre 100% que está en revisión.</p>
+      <div class="legend" id="leg-matriz"></div>
+      <div class="chart" id="matriz"></div>
+    </div>
+    <div class="blk" id="blk-tendencia">
+      <h2>¿Cómo evoluciona cada hospital?</h2>
+      <p class="q">Registros de cada mes.</p>
+      <div class="legend" id="leg-tend"></div>
+      <div class="chart" id="tendencia"></div>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="datos">{"establecimientos":[{"establecimiento":"H. Chile Chico","nombre":"H. Chile Chico"},{"establecimiento":"H. Puerto Cisnes","nombre":"H. Puerto Cisnes"},{"establecimiento":"H. Lord Cochrane","nombre":"H. Lord Cochrane"}],"indicadores":[{"ind":"I1","indicador":"I1 Participación en comunidad","corto":"Participación","num":"participacion","den":"ingresos_pti","fuente":"mensual","meta":35.0,"peso":30.0,"unidad":"personas"},{"ind":"I2","indicador":"I2 Ingresos con PTI","corto":"Con PTI","num":"ingresos_pti","den":"ingresos","fuente":"mensual","meta":75.0,"peso":30.0,"unidad":"personas"},{"ind":"I3","indicador":"I3 Altas terapéuticas","corto":"Altas","num":"altas","den":"ingresos_pti","fuente":"mensual","meta":60.0,"peso":25.0,"unidad":"personas"},{"ind":"I4","indicador":"I4 Intervención grupal","corto":"Grupal","num":"grupal","den":"ingresos_pti","fuente":"mensual","meta":40.0,"peso":15.0,"unidad":"personas"}],"tramos":[{"desde":60.0,"tramo":"60% o más"},{"desde":40.0,"tramo":"Entre 40% y 59,9%"},{"desde":30.0,"tramo":"Entre 30% y 39,9%"},{"desde":0.0,"tramo":"Menos de 30%"}],"mensual":[{"mes":"2026-01","establecimiento":"H. Chile Chico","ingresos":48,"ingresos_pti":47,"altas":9,"grupal":0,"participacion":0},{"mes":"2026-02","establecimiento":"H. Chile Chico","ingresos":42,"ingresos_pti":42,"altas":6,"grupal":0,"participacion":0},{"mes":"2026-03","establecimiento":"H. Chile Chico","ingresos":53,"ingresos_pti":51,"altas":3,"grupal":0,"participacion":0},{"mes":"2026-04","establecimiento":"H. Chile Chico","ingresos":47,"ingresos_pti":37,"altas":14,"grupal":106,"participacion":0},{"mes":"2026-05","establecimiento":"H. Chile Chico","ingresos":46,"ingresos_pti":46,"altas":10,"grupal":81,"participacion":0},{"mes":"2026-06","establecimiento":"H. Chile Chico","ingresos":42,"ingresos_pti":41,"altas":14,"grupal":93,"participacion":0},{"mes":"2026-07","establecimiento":"H. Chile Chico","ingresos":53,"ingresos_pti":53,"altas":12,"grupal":44,"participacion":0},{"mes":"2026-08","establecimiento":"H. Chile Chico","ingresos":29,"ingresos_pti":29,"altas":78,"grupal":80,"participacion":0},{"mes":"2026-09","establecimiento":"H. Chile Chico","ingresos":58,"ingresos_pti":57,"altas":14,"grupal":72,"participacion":0},{"mes":"2026-10","establecimiento":"H. Chile Chico","ingresos":60,"ingresos_pti":60,"altas":10,"grupal":16,"participacion":0},{"mes":"2026-01","establecimiento":"H. Puerto Cisnes","ingresos":31,"ingresos_pti":30,"altas":11,"grupal":0,"participacion":2},{"mes":"2026-02","establecimiento":"H. Puerto Cisnes","ingresos":19,"ingresos_pti":19,"altas":2,"grupal":0,"participacion":3},{"mes":"2026-03","establecimiento":"H. Puerto Cisnes","ingresos":17,"ingresos_pti":17,"altas":4,"grupal":0,"participacion":0},{"mes":"2026-04","establecimiento":"H. Puerto Cisnes","ingresos":11,"ingresos_pti":11,"altas":7,"grupal":0,"participacion":1},{"mes":"2026-05","establecimiento":"H. Puerto Cisnes","ingresos":8,"ingresos_pti":5,"altas":9,"grupal":0,"participacion":0},{"mes":"2026-06","establecimiento":"H. Puerto Cisnes","ingresos":8,"ingresos_pti":8,"altas":10,"grupal":0,"participacion":0},{"mes":"2026-07","establecimiento":"H. Puerto Cisnes","ingresos":28,"ingresos_pti":25,"altas":4,"grupal":0,"participacion":0},{"mes":"2026-08","establecimiento":"H. Puerto Cisnes","ingresos":11,"ingresos_pti":11,"altas":1,"grupal":0,"participacion":0},{"mes":"2026-09","establecimiento":"H. Puerto Cisnes","ingresos":7,"ingresos_pti":4,"altas":2,"grupal":0,"participacion":0},{"mes":"2026-10","establecimiento":"H. Puerto Cisnes","ingresos":14,"ingresos_pti":14,"altas":8,"grupal":0,"participacion":0},{"mes":"2026-01","establecimiento":"H. Lord Cochrane","ingresos":21,"ingresos_pti":21,"altas":3,"grupal":18,"participacion":0},{"mes":"2026-02","establecimiento":"H. Lord Cochrane","ingresos":22,"ingresos_pti":22,"altas":6,"grupal":13,"participacion":0},{"mes":"2026-03","establecimiento":"H. Lord Cochrane","ingresos":27,"ingresos_pti":0,"altas":5,"grupal":9,"participacion":0},{"mes":"2026-04","establecimiento":"H. Lord Cochrane","ingresos":17,"ingresos_pti":16,"altas":14,"grupal":0,"participacion":0},{"mes":"2026-05","establecimiento":"H. Lord Cochrane","ingresos":19,"ingresos_pti":19,"altas":7,"grupal":18,"participacion":0},{"mes":"2026-06","establecimiento":"H. Lord Cochrane","ingresos":23,"ingresos_pti":23,"altas":7,"grupal":27,"participacion":0},{"mes":"2026-07","establecimiento":"H. Lord Cochrane","ingresos":45,"ingresos_pti":45,"altas":7,"grupal":21,"participacion":0},{"mes":"2026-08","establecimiento":"H. Lord Cochrane","ingresos":24,"ingresos_pti":24,"altas":9,"grupal":20,"participacion":0},{"mes":"2026-09","establecimiento":"H. Lord Cochrane","ingresos":14,"ingresos_pti":14,"altas":6,"grupal":5,"participacion":0},{"mes":"2026-10","establecimiento":"H. Lord Cochrane","ingresos":47,"ingresos_pti":47,"altas":13,"grupal":32,"participacion":0}],"anual":[]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  const PUBLICADOS = JSON.parse(document.getElementById('datos').textContent);
+  let DATOS = PUBLICADOS, CALC = null;
+  const st = { corte: null, metodo: 'meta', tab: 'situacion' };
+  const TABS = ['situacion', 'brechas'];
+  /* ---------- Formato ---------- */
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['$', ''] });
+  const f1 = L.format(',.1f'), f0 = L.format(',.0f');
+  const int = (v) => (Math.abs(v) < 10000 ? String(Math.round(v)) : f0(v));
+  const p1 = (v) => f1(v) + '%', p0 = (v) => f0(v) + '%';
+  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const MESC = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const mesLargo = (c) => MES[Number(c.slice(5, 7)) - 1] + ' ' + c.slice(0, 4);
+  const mesCorto = (c) => MESC[Number(c.slice(5, 7)) - 1];
+  const COL = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)', info: 'var(--info)', sec: 'var(--sec)' };
+  const tramoColor = (t) => (t === '60% o más' ? 'ok' : t === 'Entre 40% y 59,9%' ? 'warn' : 'bad');
+  const estadoColor = (e) => (e === 'Cumple meta' ? 'ok' : e === 'Cerca de la meta' ? 'warn' : e === 'Línea base' || e === 'Programado' ? 'info' : e === 'Sin dato' ? 'sec' : 'bad');
+  const $ = (id) => document.getElementById(id);
+  const txt = (v, f) => (v === null || v === undefined ? '—' : f(v));
+
+  /* ---------- Cálculo ---------- */
+  function calcular(D) {
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const wilson = (x, n) => { const z = 1.96, p = x / n, d = 1 + z * z / n, c = p + z * z / (2 * n), h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [r1((c - h) / d * 100), r1((c + h) / d * 100)]; };
+    const nombre = new Map(D.establecimientos.map((e) => [e.establecimiento, e.nombre]));
+    const ests = D.establecimientos.map((e) => e.establecimiento);
+    const meses = Array.from(new Set(D.mensual.map((r) => r.mes))).sort();
+    const ind = [];
+    meses.forEach((corte) => {
+      const ult = new Map();
+      ests.forEach((e) => { const c = D.anual.filter((r) => r.establecimiento === e && r.corte <= corte).sort((a, b) => (a.corte < b.corte ? 1 : -1))[0]; if (c) ult.set(e, c); });
+      ests.concat(['Red']).forEach((e) => {
+        const grupo = e === 'Red' ? ests : [e];
+        D.indicadores.forEach((d) => {
+          let x = 0, n = 0, hay = false;
+          grupo.forEach((g) => {
+            if (d.fuente === 'anual') { const c = ult.get(g); if (c) { hay = true; x += Number(c[d.num]); n += Number(c[d.den]); } }
+            else D.mensual.filter((r) => r.establecimiento === g && r.mes <= corte).forEach((r) => { hay = true; x += Number(r[d.num]); n += Number(r[d.den]); });
+          });
+          const meta = d.meta === null || d.meta === '' ? null : Number(d.meta), peso = Number(d.peso);
+          const ok = hay && n > 0, pct = ok ? x / n * 100 : null, ic = ok ? wilson(x, n) : [null, null];
+          const programado = d.programado && corte < d.programado && x === 0;
+          const estado = !ok ? 'Sin dato' : programado ? 'Programado' : meta === null ? 'Línea base' : pct >= meta ? 'Cumple meta' : pct >= 0.8 * meta ? 'Cerca de la meta' : 'Bajo la meta';
+          ind.push({ medio: d.medio || '', programado: d.programado || null, corte, establecimiento: e, nombre: e === 'Red' ? '3 hospitales' : (nombre.get(e) || e), ind: d.ind, indicador: d.indicador, corto: d.corto, unidad: d.unidad,
+            num: hay ? x : null, den: hay ? n : null, pctx: pct, pct: ok ? r1(pct) : null, meta, peso,
+            logro: ok && meta !== null ? r1(Math.min(pct / meta, 1) * 100) : null,
+            brecha: ok && meta !== null ? Math.max(0, Math.ceil(meta / 100 * n - 1e-9) - x) : null, ic_inf: ic[0], ic_sup: ic[1], estado });
+        });
+      });
+    });
+    const T = D.tramos.map((t) => ({ desde: Number(t.desde), tramo: t.tramo })).sort((a, b) => b.desde - a.desde);
+    const tramo = (c) => (T.find((t) => c >= t.desde - 1e-9) || T[T.length - 1]).tramo;
+    const acc = new Map();
+    ind.filter((r) => r.establecimiento !== 'Red').forEach((r) => {
+      const k = r.corte + '|' + r.establecimiento;
+      const a = acc.get(k) || { corte: r.corte, establecimiento: r.establecimiento, nombre: r.nombre, p: 0, m: 0 };
+      const pct = r.pctx || 0;
+      a.p += pct * r.peso / 100; a.m += r.meta === null ? pct * r.peso / 100 : Math.min(pct / r.meta, 1) * r.peso; acc.set(k, a);
+    });
+    const cum = [];
+    ['planilla', 'meta'].forEach((metodo) => acc.forEach((a) => {
+      const prev = meses[meses.indexOf(a.corte) - 1], pa = prev ? acc.get(prev + '|' + a.establecimiento) : null;
+      const v = metodo === 'planilla' ? a.p : a.m, va = pa ? (metodo === 'planilla' ? pa.p : pa.m) : null;
+      cum.push({ corte: a.corte, metodo, establecimiento: a.establecimiento, nombre: a.nombre, cumpl: r1(v), tramo: tramo(v), cumpl_anterior: va === null ? null : r1(va), tramo_anterior: va === null ? null : tramo(va), hay_anterior: !!prev });
+    }));
+    return { meses, ind, cum, T };
+  }
+
+  /* ---------- Piezas visuales ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  function icon(kind, s) {
+    s = s || 16;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', s); svg.setAttribute('height', s); svg.setAttribute('viewBox', '0 0 16 16'); svg.setAttribute('aria-hidden', 'true'); svg.style.flex = '0 0 auto';
+    const add = (tag, at) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); svg.appendChild(e); };
+    const c = COL[kind] || COL.sec;
+    if (kind === 'warn') { add('path', { d: 'M8 1.2 15.2 14.4H.8Z', fill: c }); add('path', { d: 'M8 5.6v4.2', stroke: '#111', 'stroke-width': '1.8', 'stroke-linecap': 'round' }); add('circle', { cx: '8', cy: '12.2', r: '1', fill: '#111' }); }
+    else {
+      add('circle', { cx: '8', cy: '8', r: '7.2', fill: c });
+      if (kind === 'ok') add('path', { d: 'M4.6 8.3 7 10.6l4.4-4.9', stroke: '#fff', 'stroke-width': '2', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      else if (kind === 'bad') add('path', { d: 'M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2', stroke: '#fff', 'stroke-width': '2', 'stroke-linecap': 'round' });
+      else { add('path', { d: 'M8 7.2v4.2', stroke: '#fff', 'stroke-width': '1.8', 'stroke-linecap': 'round' }); add('circle', { cx: '8', cy: '4.9', r: '1', fill: '#fff' }); }
+    }
+    return svg;
+  }
+  const status = (el, kind, t) => { el.textContent = ''; el.appendChild(icon(kind, 16)); const s = document.createElement('span'); s.textContent = t; el.appendChild(s); };
+  const pill = (kind, t) => { const p = document.createElement('span'); p.className = 'pill'; p.style.borderColor = COL[kind]; p.style.background = 'color-mix(in srgb, ' + COL[kind] + ' 14%, transparent)'; p.appendChild(icon(kind, 14)); const s = document.createElement('span'); s.textContent = t; p.appendChild(s); return p; };
+  const tipOf = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); } return t; };
+  const show = (box, tip, ev, title, lines) => {
+    tip.textContent = ''; const h = document.createElement('div'); h.className = 't'; h.textContent = title; tip.appendChild(h);
+    lines.forEach((l) => { const d = document.createElement('div'); d.textContent = l; tip.appendChild(d); });
+    const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12; const y = ev.clientY - r.top + 12;
+    tip.style.opacity = 1; const tw = tip.offsetWidth; if (x + tw > r.width) x = Math.max(0, ev.clientX - r.left - tw - 12);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const hide = (tip) => { tip.style.opacity = 0; };
+  const row = (tb, cells, cls) => { const tr = document.createElement('tr'); if (cls) tr.className = cls; cells.forEach(([v, c]) => { const td = document.createElement('td'); if (v instanceof Node) td.appendChild(v); else td.textContent = v; if (c) td.className = c; tr.appendChild(td); }); tb.appendChild(tr); };
+  const svgOf = (box, W, H, label) => d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  const pctTxt = (r) => (r.pct === null ? 'sin dato' : p1(r.pct));
+
+
+  const H = (box, min) => Math.max(min, Math.floor(box.clientHeight || 0));
+
+  function render() {
+    const C = CALC, corte = st.corte, metodo = st.metodo;
+    const a = C.meses[0], b = C.meses[C.meses.length - 1];
+    $('h-periodo').textContent = MES[Number(a.slice(5, 7)) - 1] + ' a ' + mesLargo(b);
+    const fc = $('f-corte'); fc.textContent = '';
+    C.meses.forEach((m) => { const bt = document.createElement('button'); bt.type = 'button'; bt.id = 'c-' + m; bt.dataset.corte = m; bt.textContent = mesCorto(m); bt.setAttribute('aria-label', 'Corte a ' + mesLargo(m)); bt.setAttribute('aria-pressed', String(m === corte)); fc.appendChild(bt); });
+
+    const cum = C.cum.filter((r) => r.corte === corte && r.metodo === metodo).sort((x, y) => y.cumpl - x.cumpl);
+    const red = C.ind.filter((r) => r.corte === corte && r.establecimiento === 'Red');
+    const est = C.ind.filter((r) => r.corte === corte && r.establecimiento !== 'Red');
+    const sin = cum.filter((r) => r.tramo === C.T[0].tramo).length, tot = cum.length;
+    const peor = red.filter((r) => r.logro !== null && r.estado !== 'Programado').sort((x, y) => x.logro - y.logro || x.pct - y.pct)[0];
+    const B = (t) => { const e = document.createElement('b'); e.textContent = t; return e; };
+
+    const kind1 = sin === tot ? 'ok' : sin * 2 >= tot ? 'warn' : 'bad';
+    $('k1').style.borderLeftColor = COL[kind1]; $('k1v').textContent = ''; $('k1v').append(String(sin) + ' '); const sm = document.createElement('small'); sm.textContent = 'de ' + tot; $('k1v').append(sm);
+    status($('k1s'), kind1, cum.map((r) => r.establecimiento + ' ' + p1(r.cumpl)).join(' · '));
+    if (peor) { const k = estadoColor(peor.estado); $('k2').style.borderLeftColor = COL[k]; $('k2v').textContent = p1(peor.pct); status($('k2s'), k, peor.corto + ' · meta ' + peor.meta + '%'); }
+    const ing = red.find((r) => r.ind === 'I2');
+    $('k3v').textContent = ing ? int(ing.den || 0) : '—';
+    status($('k3s'), 'info', ing && ing.pct !== null ? p0(ing.pct) + ' con PTI' : 'sin ingresos');
+    $('q-tramos').textContent = 'Cumplimiento ponderado de cada hospital. Verde: ' + C.T[0].desde + '% o más · Ámbar: ' + C.T[1].desde + ' a ' + String(C.T[0].desde - 0.1).replace('.', ',') + '% · Rojo: menos de ' + C.T[1].desde + '%. Referencia del convenio APS, sin efecto financiero.';
+
+    const m = $('mensaje'); m.textContent = '';
+    m.append('Con datos de ', B('enero a ' + mesLargo(corte)), ', ', B(String(sin)), ' de ', B(String(tot)), ' hospitales ' + (sin === 1 ? 'alcanza' : 'alcanzan') + ' un cumplimiento de 60% o más frente a las metas de referencia. ');
+    if (peor) m.append('El indicador más rezagado de los 3 hospitales es ', B(peor.indicador), ', con ', B(p1(peor.pct)), ' frente a una meta de ', B(peor.meta + '%'), '.');
+
+    TABS.forEach((t) => { $(t).hidden = t !== st.tab; $('tab-' + t).setAttribute('aria-selected', String(t === st.tab)); });
+    if (st.tab === 'situacion') { drawSemaforo(cum, C.T); drawBullets(red); } else { drawMatriz(est); drawTendencia(); }
+  }
+
+  function drawSemaforo(rows, T) {
+    const box = $('semaforo'); box.textContent = '';
+    const W = box.clientWidth || 400, top = 18, rowH = Math.min(52, Math.max(30, (H(box, 120) - top) / rows.length));
+    const meas = d3.select(box).append('svg').attr('width', 0).attr('height', 0); let lw = 0, vw = 0;
+    rows.forEach((r) => { lw = Math.max(lw, meas.append('text').attr('font-size', 12).text(r.establecimiento).node().getComputedTextLength()); vw = Math.max(vw, meas.append('text').attr('font-size', 12).attr('font-weight', 600).text(p1(r.cumpl)).node().getComputedTextLength()); });
+    meas.remove();
+    const ml = lw + 8, mr = vw + 26, Ht = top + rows.length * rowH + 2;
+    const svg = svgOf(box, W, Ht, 'Cumplimiento por hospital: ' + rows.map((r) => r.nombre + ' ' + p1(r.cumpl) + ', ' + r.tramo).join('; '));
+    const x = d3.scaleLinear([0, 100], [ml, Math.max(ml + 60, W - mr)]);
+    const y = d3.scaleBand(rows.map((r) => r.establecimiento), [top, Ht]).padding(0.28);
+    const lim = T.filter((t) => t.desde > 0), techo = d3.max(lim, (t) => t.desde);
+    lim.forEach((t) => svg.append('line').attr('x1', x(t.desde)).attr('x2', x(t.desde)).attr('y1', top - 3).attr('y2', Ht).attr('stroke', 'var(--muted)').attr('stroke-opacity', t.desde === techo ? 0.9 : 0.45).attr('stroke-dasharray', '4 3'));
+    svg.append('text').attr('x', x(techo)).attr('y', 11).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--muted)').text(techo + '%');
+    const tip = tipOf(box);
+    rows.forEach((r) => {
+      const kind = tramoColor(r.tramo), cy = y(r.establecimiento) + y.bandwidth() / 2, g = svg.append('g');
+      g.append('text').attr('x', ml - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 12).attr('fill', 'var(--fg)').text(r.establecimiento);
+      g.append('rect').attr('x', x(0)).attr('y', y(r.establecimiento)).attr('width', x(100) - x(0)).attr('height', y.bandwidth()).attr('rx', 4).attr('fill', 'var(--line)').attr('fill-opacity', 0.5);
+      g.append('rect').attr('x', x(0)).attr('y', y(r.establecimiento)).attr('width', Math.max(2, x(r.cumpl) - x(0))).attr('height', y.bandwidth()).attr('rx', 4).attr('fill', COL[kind]);
+      const ic = icon(kind, 14); ic.setAttribute('x', x(r.cumpl) + 5); ic.setAttribute('y', cy - 7); g.node().appendChild(ic);
+      g.append('text').attr('x', x(r.cumpl) + 22).attr('y', cy).attr('dy', '0.35em').attr('font-size', 12).attr('font-weight', 600).attr('fill', 'var(--fg)').style('font-variant-numeric', 'tabular-nums').text(p1(r.cumpl));
+      g.append('rect').attr('x', 0).attr('y', y(r.establecimiento) - 4).attr('width', W).attr('height', y.bandwidth() + 8).attr('fill', 'transparent')
+        .on('mousemove', (ev) => show(box, tip, ev, r.nombre, ['Cumplimiento ponderado: ' + p1(r.cumpl), 'Tramo de referencia: ' + r.tramo])).on('mouseleave', () => hide(tip));
+    });
+  }
+
+  function drawBullets(red) {
+    const box = $('bullets'); box.textContent = '';
+    const W = box.clientWidth || 400, rowH = Math.min(92, Math.max(44, H(box, 220) / red.length)), Ht = red.length * rowH;
+    const svg = svgOf(box, W, Ht, 'Indicadores de los 3 hospitales: ' + red.map((r) => r.indicador + ' ' + pctTxt(r) + ', ' + r.estado).join('; '));
+    const x = d3.scaleLinear([0, 100], [0, W - 4]), tip = tipOf(box), bh = 10;
+    red.forEach((r, i) => {
+      const kind = estadoColor(r.estado), y0 = i * rowH, g = svg.append('g');
+      const ic = icon(kind, 13); ic.setAttribute('x', 0); ic.setAttribute('y', y0 + 3); g.node().appendChild(ic);
+      g.append('text').attr('x', 18).attr('y', y0 + 14).attr('font-size', 12).attr('font-weight', 600).attr('fill', 'var(--fg)').text(r.indicador);
+      g.append('text').attr('x', W).attr('y', y0 + 14).attr('text-anchor', 'end').attr('font-size', 12).attr('fill', 'var(--fg)').style('font-variant-numeric', 'tabular-nums').text(pctTxt(r) + (r.meta === null ? ' · línea base' : ' · meta ' + r.meta + '%'));
+      const by = y0 + 21;
+      g.append('rect').attr('x', x(0)).attr('y', by).attr('width', x(100) - x(0)).attr('height', bh).attr('rx', 3).attr('fill', 'var(--line)').attr('fill-opacity', 0.5);
+      if (r.pct !== null) g.append('rect').attr('x', x(0)).attr('y', by).attr('width', Math.max(2, x(Math.min(r.pct, 100)) - x(0))).attr('height', bh).attr('rx', 3).attr('fill', COL[kind]);
+      if (r.meta !== null) g.append('line').attr('x1', x(r.meta)).attr('x2', x(r.meta)).attr('y1', by - 3).attr('y2', by + bh + 3).attr('stroke', 'var(--fg)').attr('stroke-width', 2);
+      g.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', rowH - 2).attr('fill', 'transparent')
+        .on('mousemove', (ev) => show(box, tip, ev, r.indicador + ' · 3 hospitales', [r.pct === null ? 'Sin dato al corte' : int(r.num) + ' de ' + int(r.den) + ' = ' + p1(r.pct), (r.meta === null ? 'Línea base' : 'Meta ' + r.meta + '%') + ' · ' + r.estado])).on('mouseleave', () => hide(tip));
+    });
+  }
+
+  function drawMatriz(rows) {
+    const box = $('matriz'); box.textContent = '';
+    const defs = Array.from(new Map(rows.map((r) => [r.ind, r])).values()), inds = defs.map((d) => d.ind), est = Array.from(new Map(rows.map((r) => [r.establecimiento, r.nombre])));
+    const W = box.clientWidth || 600, Hb = H(box, 200);
+    const meas = d3.select(box).append('svg').attr('width', 0).attr('height', 0); let lw = 0;
+    est.forEach(([, n]) => n.split(' · ').forEach((p) => { lw = Math.max(lw, meas.append('text').attr('font-size', 13).text(p).node().getComputedTextLength()); })); meas.remove();
+    const ml = lw + 12, top = 46, cH = Math.min(300, Math.max(64, (Hb - top - 4) / est.length)), Ht = top + est.length * cH;
+    const svg = svgOf(box, W, Ht, 'Mapa de brechas por indicador y hospital');
+    const x = d3.scaleBand(inds, [ml, W]).padding(0.05), y = d3.scaleBand(est.map((e) => e[0]), [top, Ht]).padding(0.05);
+    defs.forEach((d) => {
+      const t = svg.append('text').attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--fg)');
+      t.append('tspan').attr('x', x(d.ind) + x.bandwidth() / 2).attr('y', 15).attr('font-weight', 600).text(x.bandwidth() > 92 ? d.ind + ' ' + d.corto : d.ind);
+      t.append('tspan').attr('x', x(d.ind) + x.bandwidth() / 2).attr('dy', '1.3em').attr('fill', 'var(--muted)').text(d.meta === null ? 'línea base' : 'meta ' + d.meta + '%');
+    });
+    est.forEach(([e, n]) => {
+      const parts = n.split(' · '), t = svg.append('text').attr('text-anchor', 'end').attr('font-size', 13).attr('fill', 'var(--fg)');
+      parts.forEach((p, i) => t.append('tspan').attr('x', ml - 10).attr('y', y(e) + y.bandwidth() / 2 + (i - (parts.length - 1) / 2) * 17).attr('dy', '0.35em').attr('font-weight', i === 0 ? 600 : 400).text(p));
+    });
+    const tip = tipOf(box), big = Math.min(36, x.bandwidth() / 3.3, Math.max(16, y.bandwidth() / 3.8));
+    rows.forEach((r) => {
+      const kind = estadoColor(r.estado), cx = x(r.ind), cy = y(r.establecimiento), cw = x.bandwidth(), ch = y.bandwidth(), g = svg.append('g');
+      g.append('rect').attr('x', cx).attr('y', cy).attr('width', cw).attr('height', ch).attr('rx', 6).attr('fill', COL[kind]).attr('fill-opacity', 0.18).attr('stroke', COL[kind]).attr('stroke-width', 1.5);
+      const ic = icon(kind, 16); ic.setAttribute('x', cx + 8); ic.setAttribute('y', cy + 8); g.node().appendChild(ic);
+      g.append('text').attr('x', cx + cw / 2).attr('y', cy + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('font-family', 'var(--f-display)').attr('font-size', big).attr('fill', 'var(--fg)').style('font-variant-numeric', 'tabular-nums').text(r.pct === null ? '—' : p0(r.pct) + (r.num > r.den ? '*' : ''));
+      if (ch > 70) g.append('text').attr('x', cx + cw / 2).attr('y', cy + ch / 2 + big * 0.9).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--muted)').text(r.estado === 'Programado' ? 'programado' : r.pct === null ? r.estado : int(r.num) + ' de ' + int(r.den));
+      g.on('mousemove', (ev) => show(box, tip, ev, r.nombre + ' · ' + r.indicador, [r.pct === null ? 'Sin dato al corte' : int(r.num) + ' de ' + int(r.den) + ' = ' + p1(r.pct), (r.meta === null ? 'Línea base' : 'Meta ' + r.meta + '%') + ' · ' + r.estado])).on('mouseleave', () => hide(tip));
+    });
+  }
+
+  function drawTendencia() {
+    const box = $('tendencia'); box.textContent = '';
+    const ests = DATOS.establecimientos, codes = ests.map((e) => e.establecimiento), colors = ['var(--accent)', 'var(--s2)', 'var(--s3)'];
+    const lg = $('leg-tend'); lg.textContent = '';
+    ests.forEach((e, i) => { const s = document.createElement('span'); const w = document.createElement('span'); w.className = 'sw'; w.style.background = colors[i % 3]; s.append(w, e.nombre); lg.appendChild(s); });
+    const data = DATOS.mensual, meses = CALC.meses, nom = new Map(ests.map((e) => [e.establecimiento, e.nombre]));
+    const W = box.clientWidth || 400, series = [['ingresos', 'Ingresos'], ['altas', 'Altas terapéuticas'], ['grupal', 'Intervención grupal'], ['participacion', 'Participación en comunidad']];
+    const ph = Math.max(80, Math.floor((H(box, 360) - (series.length - 1) * 8) / series.length));
+    const wrap = d3.select(box).append('div').style('display', 'grid').style('gap', '8px');
+    const tip = tipOf(box);
+    series.forEach(([k, lab]) => {
+      const s = wrap.append('div').append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${ph}`).attr('height', ph).attr('role', 'img').attr('aria-label', lab + ' por mes y hospital');
+      s.append('text').attr('x', 0).attr('y', 11).attr('font-size', 12).attr('font-weight', 600).attr('fill', 'var(--fg)').text(lab);
+      const x = d3.scaleBand(meses, [0, W]).padding(0.2), xi = d3.scaleBand(codes, [0, x.bandwidth()]).padding(0.08);
+      const mx = d3.max(data, (r) => Number(r[k])) || 1, y = d3.scaleLinear([0, mx], [ph - 15, 20]);
+      s.append('text').attr('x', W).attr('y', 11).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', 'var(--muted)').text('máx. ' + int(mx));
+      s.append('line').attr('x1', 0).attr('x2', W).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--line)');
+      meses.forEach((m, i) => {
+        const isC = m === st.corte, after = m > st.corte;
+        codes.forEach((c, j) => { const r = data.find((q) => q.mes === m && q.establecimiento === c); if (!r) return;
+          s.append('rect').attr('x', x(m) + xi(c)).attr('y', y(Number(r[k]))).attr('width', xi.bandwidth()).attr('height', Math.max(0, y(0) - y(Number(r[k])))).attr('rx', 2).attr('fill', colors[j % 3]).attr('opacity', after ? 0.25 : 1); });
+        s.append('rect').attr('x', x(m)).attr('y', 14).attr('width', x.bandwidth()).attr('height', ph - 28).attr('fill', 'transparent')
+          .on('mousemove', (ev) => show(box, tip, ev, mesLargo(m) + ' · ' + lab, codes.map((c) => { const r = data.find((q) => q.mes === m && q.establecimiento === c); return nom.get(c) + ': ' + (r ? int(Number(r[k])) : '—'); }))).on('mouseleave', () => hide(tip));
+        if (isC || x.bandwidth() > 24 || i % 2 === 0) s.append('text').attr('x', x(m) + x.bandwidth() / 2).attr('y', ph - 2).attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', isC ? 600 : 400).attr('fill', isC ? 'var(--fg)' : 'var(--muted)').text(mesCorto(m));
+      });
+    });
+  }
+
+  function setDatos(D) { DATOS = D; CALC = calcular(D); if (!CALC.meses.includes(st.corte)) st.corte = CALC.meses[CALC.meses.length - 1]; render(); }
+  $('f-corte').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-corte]'); if (b) { st.corte = b.dataset.corte; render(); } });
+  TABS.forEach((t) => $('tab-' + t).addEventListener('click', () => { st.tab = t; try { history.replaceState(null, '', '#' + t); } catch (e) { /* sin historial */ } render(); }));
+  if (TABS.includes(location.hash.slice(1))) st.tab = location.hash.slice(1);
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h)) { st.tab = h; render(); } });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+  const leg = $('leg-matriz');
+  [['ok', 'Cumple meta'], ['warn', 'Cerca (80% de la meta o más)'], ['bad', 'Bajo la meta']].forEach(([k, t]) => { const s = document.createElement('span'); s.appendChild(icon(k, 13)); s.append(t); leg.appendChild(s); });
+  setDatos(PUBLICADOS);
+})();
+</script>
